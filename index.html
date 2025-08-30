@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Supply Chain Digital Twin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>AI Supply Chain Digital Twin</h1>
+      <p>Plan inventory and replenishment across a network with demand forecasting and disruption shocks.</p>
+
+      <label>
+        Warehouse Count
+        <input id="warehouses" type="range" min="2" max="8" value="4" />
+        <span id="warehousesValue" class="value"></span>
+      </label>
+
+      <label>
+        Base Daily Demand
+        <input id="demand" type="range" min="40" max="900" value="240" />
+        <span id="demandValue" class="value"></span>
+      </label>
+
+      <label>
+        Forecast Noise
+        <input id="noise" type="range" min="0" max="0.9" step="0.05" value="0.25" />
+        <span id="noiseValue" class="value"></span>
+      </label>
+
+      <label>
+        Disruption Probability
+        <input id="disruption" type="range" min="0" max="0.25" step="0.01" value="0.05" />
+        <span id="disruptionValue" class="value"></span>
+      </label>
+
+      <label>
+        Reorder Aggression
+        <input id="aggression" type="range" min="0" max="1" step="0.05" value="0.55" />
+        <span id="aggressionValue" class="value"></span>
+      </label>
+
+      <div class="actions">
+        <button id="pause">Pause</button>
+        <button id="shock">Inject Shock</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="workspace">
+      <canvas id="network"></canvas>
+      <canvas id="kpi"></canvas>
+      <table id="warehouseTable"></table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
